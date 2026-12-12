@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Espace Étudiant(e) — DeliaEdu</title>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+    <link rel="stylesheet" href="../../assets/css/fonts.css">
+    <link rel="stylesheet" href="../../assets/css/app.css">
+    <script src="../../assets/js/app.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+    
+    <div id="portal-shell" class="flex min-h-screen overflow-x-hidden">
+        
+        <div
+            id="portal-backdrop"
+            onclick="togglePortalDrawer(false)"
+            class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs transition-opacity duration-300 opacity-0 lg:hidden"
+            aria-hidden="true"
+        ></div>
+
+        
+        <aside
+            id="portal-sidebar"
+            data-collapsed="false"
+            class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-slate-200 bg-white transition-all duration-300 ease-in-out lg:static lg:w-64 lg:translate-x-0"
+        >
+            
+            <div class="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 px-4">
+                <a href="../../index.html" class="flex min-w-0 items-center gap-2.5">
+                    <img
+                        src="../../assets/img/img-3.jpeg"
+                        alt="Logo Institution Mère Délia"
+                        class="h-9 w-9 shrink-0 rounded-full object-contain ring-1 ring-slate-200"
+                    >
+                    <div class="sidebar-label min-w-0 truncate">
+                        <span class="block truncate text-sm font-bold text-slate-900">Institution Mère Délia</span>
+                        <span class="block truncate text-[11px] font-medium text-blue-600">DeliaEdu SaaS</span>
+                    </div>
+                </a>
+
+                <button
+                    type="button"
+                    onclick="togglePortalDrawer(false)"
+                    class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 lg:hidden"
+                    aria-label="Fermer le menu"
+                >
+                    <i data-lucide="x" class="inline-block shrink-0 h-5 w-5" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            
+            <div class="sidebar-label border-b border-slate-100 px-4 py-3">
+                <span class="inline-flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                    <span>Espace Étudiant(e)</span>
+                    <i data-lucide="shield-check" class="inline-block shrink-0 h-3.5 w-3.5" aria-hidden="true"></i>
+                </span>
+            </div>
+
+            
+            <nav class="flex-1 space-y-5 overflow-y-auto px-3 py-4" aria-label="Navigation principale">
+                                    <div>
+                        <p class="sidebar-label mb-1.5 px-2.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                            Général
+                        </p>
+                        <ul class="space-y-0.5">
+                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/index.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Tableau de bord"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition bg-blue-600 text-white shadow-xs"
+                                        >
+                                            <i data-lucide="layout-dashboard" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Tableau de bord</span>
+                                        </a>
+                                    </li>
+                                                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/profile.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Mon profil"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="user" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Mon profil</span>
+                                        </a>
+                                    </li>
+                                                                                    </ul>
+                    </div>
+                                    <div>
+                        <p class="sidebar-label mb-1.5 px-2.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                            Scolarité
+                        </p>
+                        <ul class="space-y-0.5">
+                                                                                                                                    <li>
+                                        <button
+                                            type="button"
+                                            onclick="toggleSubmenu(this)"
+                                            aria-expanded="false"
+                                            class="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <span class="flex min-w-0 items-center gap-2.5">
+                                                <i data-lucide="book-open" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                                <span class="sidebar-label truncate">Cours &amp; Matières</span>
+                                            </span>
+                                            <i data-lucide="chevron-down" class="inline-block shrink-0 sidebar-label h-4 w-4 shrink-0 transition-transform duration-200" aria-hidden="true"></i>
+                                        </button>
+
+                                        <ul class="sidebar-submenu mt-1 space-y-0.5 pl-7 hidden">
+                                                                                                                                            <li>
+                                                    <a
+                                                        href="../../portal/student/courses.html"
+                                                        onclick="togglePortalDrawer(false)"
+                                                        class="block rounded-lg px-2.5 py-1.5 text-[13px] transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                                    >
+                                                        Mes cours
+                                                    </a>
+                                                </li>
+                                                                                                                                            <li>
+                                                    <a
+                                                        href="../../portal/student/subjects.html"
+                                                        onclick="togglePortalDrawer(false)"
+                                                        class="block rounded-lg px-2.5 py-1.5 text-[13px] transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                                    >
+                                                        Mes matières
+                                                    </a>
+                                                </li>
+                                                                                                                                            <li>
+                                                    <a
+                                                        href="../../portal/student/schedule.html"
+                                                        onclick="togglePortalDrawer(false)"
+                                                        class="block rounded-lg px-2.5 py-1.5 text-[13px] transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                                    >
+                                                        Mon emploi du temps
+                                                    </a>
+                                                </li>
+                                                                                    </ul>
+                                    </li>
+                                                                                                                                                                    <li>
+                                        <button
+                                            type="button"
+                                            onclick="toggleSubmenu(this)"
+                                            aria-expanded="false"
+                                            class="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <span class="flex min-w-0 items-center gap-2.5">
+                                                <i data-lucide="award" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                                <span class="sidebar-label truncate">Évaluations</span>
+                                            </span>
+                                            <i data-lucide="chevron-down" class="inline-block shrink-0 sidebar-label h-4 w-4 shrink-0 transition-transform duration-200" aria-hidden="true"></i>
+                                        </button>
+
+                                        <ul class="sidebar-submenu mt-1 space-y-0.5 pl-7 hidden">
+                                                                                                                                            <li>
+                                                    <a
+                                                        href="../../portal/student/grades.html"
+                                                        onclick="togglePortalDrawer(false)"
+                                                        class="block rounded-lg px-2.5 py-1.5 text-[13px] transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                                    >
+                                                        Mes notes
+                                                    </a>
+                                                </li>
+                                                                                                                                            <li>
+                                                    <a
+                                                        href="../../portal/student/report-cards.html"
+                                                        onclick="togglePortalDrawer(false)"
+                                                        class="block rounded-lg px-2.5 py-1.5 text-[13px] transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                                    >
+                                                        Mes bulletins
+                                                    </a>
+                                                </li>
+                                                                                                                                            <li>
+                                                    <a
+                                                        href="../../portal/student/exams.html"
+                                                        onclick="togglePortalDrawer(false)"
+                                                        class="block rounded-lg px-2.5 py-1.5 text-[13px] transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                                    >
+                                                        Mes examens
+                                                    </a>
+                                                </li>
+                                                                                                                                            <li>
+                                                    <a
+                                                        href="../../portal/student/assignments.html"
+                                                        onclick="togglePortalDrawer(false)"
+                                                        class="block rounded-lg px-2.5 py-1.5 text-[13px] transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                                    >
+                                                        Mes devoirs
+                                                    </a>
+                                                </li>
+                                                                                    </ul>
+                                    </li>
+                                                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/attendance.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Mes présences"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="check-circle-2" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Mes présences</span>
+                                        </a>
+                                    </li>
+                                                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/progress.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Ma progression"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="trending-up" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Ma progression</span>
+                                        </a>
+                                    </li>
+                                                                                    </ul>
+                    </div>
+                                    <div>
+                        <p class="sidebar-label mb-1.5 px-2.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                            Ressources &amp; Vie scolaire
+                        </p>
+                        <ul class="space-y-0.5">
+                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/announcements.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Annonces"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="megaphone" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Annonces</span>
+                                        </a>
+                                    </li>
+                                                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/calendar.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Calendrier scolaire"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="calendar" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Calendrier scolaire</span>
+                                        </a>
+                                    </li>
+                                                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/library.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Bibliothèque"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="library" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Bibliothèque</span>
+                                        </a>
+                                    </li>
+                                                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/documents.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Documents"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="folder-open" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Documents</span>
+                                        </a>
+                                    </li>
+                                                                                    </ul>
+                    </div>
+                                    <div>
+                        <p class="sidebar-label mb-1.5 px-2.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                            Services &amp; Communication
+                        </p>
+                        <ul class="space-y-0.5">
+                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/messages.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Messagerie"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="message-square" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Messagerie</span>
+                                        </a>
+                                    </li>
+                                                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/notifications.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Notifications"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="bell" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Notifications</span>
+                                        </a>
+                                    </li>
+                                                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/payments.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Mes paiements"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="credit-card" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Mes paiements</span>
+                                        </a>
+                                    </li>
+                                                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/requests.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Demandes administratives"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="file-text" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Demandes administratives</span>
+                                        </a>
+                                    </li>
+                                                                                                                                                                    <li>
+                                        <a
+                                            href="../../portal/student/settings.html"
+                                            onclick="togglePortalDrawer(false)"
+                                            title="Paramètres"
+                                            class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        >
+                                            <i data-lucide="settings" class="inline-block shrink-0 h-4 w-4 shrink-0" aria-hidden="true"></i>
+                                            <span class="sidebar-label truncate">Paramètres</span>
+                                        </a>
+                                    </li>
+                                                                                    </ul>
+                    </div>
+                            </nav>
+
+            
+            <div class="sidebar-label border-t border-slate-200/80 bg-slate-50/70 px-3 py-2.5">
+                <p class="mb-1.5 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">Basculer d’espace (Démo)</p>
+                <div class="grid grid-cols-4 gap-1 text-[11px] font-semibold">
+                    <a href="../../portal/student/index.html" class="rounded-md py-1 text-center transition bg-blue-600 text-white">Étud.</a>
+                    <a href="../../portal/teacher/index.html" class="rounded-md py-1 text-center transition bg-white text-slate-600 hover:bg-slate-200/60">Prof</a>
+                    <a href="../../portal/staff/index.html" class="rounded-md py-1 text-center transition bg-white text-slate-600 hover:bg-slate-200/60">Pers.</a>
+                    <a href="../../portal/admin/index.html" class="rounded-md py-1 text-center transition bg-white text-slate-600 hover:bg-slate-200/60">Admin</a>
+                </div>
+            </div>
+
+            
+            <div class="border-t border-slate-200/80 p-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
+                        SL
+                    </span>
+                    <div class="sidebar-label min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold text-slate-900">Stéphanie Laurent</p>
+                        <p class="truncate text-xs text-slate-500">3e A • Matricule IMD-26-0412</p>
+                    </div>
+                    <a
+                        href="../../login.html"
+                        title="Déconnexion"
+                        class="sidebar-label rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                    >
+                        <i data-lucide="log-out" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        
+        <div class="flex min-w-0 flex-1 flex-col">
+            
+            <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6">
+                <div class="flex min-w-0 items-center gap-3">
+                    
+                    <button
+                        type="button"
+                        onclick="togglePortalDrawer(true)"
+                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 lg:hidden"
+                        aria-label="Ouvrir le menu"
+                    >
+                        <i data-lucide="menu" class="inline-block shrink-0 h-5 w-5" aria-hidden="true"></i>
+                    </button>
+
+                    
+                    <button
+                        type="button"
+                        onclick="toggleDesktopSidebar()"
+                        class="hidden h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-100 lg:inline-flex"
+                        aria-label="Réduire ou agrandir la barre latérale"
+                    >
+                        <i data-lucide="panel-left" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                    </button>
+
+                    
+                    <nav class="hidden min-w-0 items-center gap-1.5 text-sm sm:flex" aria-label="Fil d'Ariane">
+                        <span class="truncate font-medium text-slate-400">Espace Étudiant(e)</span>
+                        <i data-lucide="chevron-right" class="inline-block shrink-0 h-3.5 w-3.5 text-slate-400" aria-hidden="true"></i>
+                        <span class="truncate font-semibold text-slate-800">Tableau de bord</span>
+                    </nav>
+                </div>
+
+                
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="relative hidden md:block">
+                        <i data-lucide="search" class="inline-block shrink-0 pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true"></i>
+                        <input
+                            type="search"
+                            placeholder="Rechercher..."
+                            class="h-9 w-56 rounded-lg border border-slate-200 bg-slate-50 pr-3 pl-9 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none lg:w-64"
+                        >
+                    </div>
+
+                    
+                    <div class="relative" data-dropdown>
+                        <button
+                            type="button"
+                            onclick="toggleDropdown(this)"
+                            class="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50"
+                            aria-label="Notifications"
+                        >
+                            <i data-lucide="bell" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                            <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-amber-500"></span>
+                        </button>
+                        <div class="dropdown-panel absolute right-0 mt-2 hidden w-72 rounded-xl border border-slate-200 bg-white p-3 shadow-lg">
+                            <p class="text-xs font-semibold text-slate-900">Notifications récentes</p>
+                            <div class="mt-2 space-y-2 text-xs">
+                                <div class="rounded-lg bg-slate-50 p-2.5">
+                                    <p class="font-medium text-slate-800">Nouveau calendrier publié</p>
+                                    <p class="mt-0.5 text-slate-500">Il y a 15 minutes</p>
+                                </div>
+                                <div class="rounded-lg bg-slate-50 p-2.5">
+                                    <p class="font-medium text-slate-800">Rappel : Conseil pédagogique</p>
+                                    <p class="mt-0.5 text-slate-500">Aujourd'hui à 14h00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="relative" data-dropdown>
+                        <button
+                            type="button"
+                            onclick="toggleDropdown(this)"
+                            class="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50"
+                            aria-label="Messagerie"
+                        >
+                            <i data-lucide="message-square" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                            <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-blue-600"></span>
+                        </button>
+                        <div class="dropdown-panel absolute right-0 mt-2 hidden w-72 rounded-xl border border-slate-200 bg-white p-3 shadow-lg">
+                            <p class="text-xs font-semibold text-slate-900">Messages récents</p>
+                            <div class="mt-2 space-y-2 text-xs">
+                                <div class="rounded-lg bg-slate-50 p-2.5">
+                                    <p class="font-medium text-slate-800">Secrétariat IMD</p>
+                                    <p class="mt-0.5 truncate text-slate-500">Merci de vérifier votre dossier...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="relative" data-dropdown>
+                        <button
+                            type="button"
+                            onclick="toggleDropdown(this)"
+                            class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white p-1 pr-2.5 transition hover:bg-slate-50"
+                        >
+                            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
+                                SL
+                            </span>
+                            <span class="hidden text-xs font-semibold text-slate-700 sm:inline">Stéphanie Laurent</span>
+                            <i data-lucide="chevron-down" class="inline-block shrink-0 h-3.5 w-3.5 text-slate-400" aria-hidden="true"></i>
+                        </button>
+                        <div class="dropdown-panel absolute right-0 mt-2 hidden w-52 rounded-xl border border-slate-200 bg-white p-1.5 text-sm shadow-lg">
+                            <div class="border-b border-slate-100 px-3 py-2">
+                                <p class="truncate font-semibold text-slate-900">Stéphanie Laurent</p>
+                                <p class="truncate text-xs text-slate-500">Espace Étudiant(e)</p>
+                            </div>
+                            <a href="../../portal/index.html" class="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100">
+                                <i data-lucide="layers" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                                Changer d’espace
+                            </a>
+                            <a href="../../login.html" class="flex items-center gap-2 rounded-lg px-3 py-2 text-rose-600 hover:bg-rose-50">
+                                <i data-lucide="log-out" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                                Déconnexion
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            
+            <main class="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-8">
+                    <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div>
+        <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Bonjour, Stéphanie Laurent</h2>
+                    <p class="mt-1 text-sm text-slate-500">Classe de 3e A • Année scolaire 2026-2027 — Voici le résumé de votre journée.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+            <a href="../../portal/student/schedule.html" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                <i data-lucide="calendar-clock" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                Emploi du temps
+            </a>
+            <a href="../../portal/student/assignments.html" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-semibold text-white shadow-xs hover:bg-blue-700">
+                <i data-lucide="pen-tool" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                Devoirs à rendre (3)
+            </a>
+        </div>
+    </div>
+
+    
+    <div class="grid gap-4 lg:grid-cols-12">
+        <div class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs sm:flex-row sm:items-center lg:col-span-6">
+            <div class="flex items-center gap-4">
+                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-lg font-bold text-white">SL</span>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="text-base font-bold text-slate-900">Stéphanie Laurent</h3>
+                        <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium bg-blue-50 text-blue-700 border-blue-200">
+    3e A
+</span>
+                    </div>
+                    <p class="mt-0.5 text-xs text-slate-500">Matricule : IMD-26-0412 • Titulaire : Prof. Marie-Claire Jean</p>
+                    <p class="mt-1 text-xs font-medium text-emerald-600">Statut : Inscrite • Régulière</p>
+                </div>
+            </div>
+            <a href="../../portal/student/profile.html" class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 sm:mt-0">
+                Voir mon profil
+                <i data-lucide="arrow-right" class="inline-block shrink-0 h-3.5 w-3.5" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="rounded-xl border border-blue-200 bg-blue-50/60 p-5 lg:col-span-3">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-blue-700 uppercase">Prochain cours</span>
+                <i data-lucide="clock" class="inline-block shrink-0 h-4 w-4 text-blue-600" aria-hidden="true"></i>
+            </div>
+            <p class="mt-2 text-base font-bold text-slate-900">Mathématiques</p>
+            <p class="mt-0.5 text-xs text-slate-600">Aujourd'hui • 08:00 – 09:30 • Salle 12</p>
+        </div>
+
+        <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-5 lg:col-span-3">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-700 uppercase">Prochain examen</span>
+                <i data-lucide="award" class="inline-block shrink-0 h-4 w-4 text-amber-600" aria-hidden="true"></i>
+            </div>
+            <p class="mt-2 text-base font-bold text-slate-900">Physique-Chimie</p>
+            <p class="mt-0.5 text-xs text-slate-600">Vendredi 08 Déc • 09:00 • Coef. 3</p>
+        </div>
+    </div>
+
+    
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs transition hover:border-slate-300">
+    <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+            <p class="truncate text-xs font-semibold tracking-wide text-slate-500 uppercase">Nombre de cours</p>
+            <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900">9</p>
+        </div>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <i data-lucide="book-open" class="inline-block shrink-0 h-5 w-5" aria-hidden="true"></i>
+        </span>
+    </div>
+
+            <div class="mt-3 flex items-center justify-between gap-2 text-xs">
+                            <span class="truncate text-slate-500">Matières actives ce trimestre</span>
+                                </div>
+    </div>
+        <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs transition hover:border-slate-300">
+    <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+            <p class="truncate text-xs font-semibold tracking-wide text-slate-500 uppercase">Moyenne générale</p>
+            <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900">15.8 / 20</p>
+        </div>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+            <i data-lucide="trending-up" class="inline-block shrink-0 h-5 w-5" aria-hidden="true"></i>
+        </span>
+    </div>
+
+            <div class="mt-3 flex items-center justify-between gap-2 text-xs">
+                            <span class="truncate text-slate-500">Rang : 3e sur 34 élèves</span>
+                                        <span class="shrink-0 font-semibold text-emerald-600">+0.6 pt</span>
+                    </div>
+    </div>
+        <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs transition hover:border-slate-300">
+    <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+            <p class="truncate text-xs font-semibold tracking-wide text-slate-500 uppercase">Travaux à remettre</p>
+            <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900">3</p>
+        </div>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+            <i data-lucide="pen-tool" class="inline-block shrink-0 h-5 w-5" aria-hidden="true"></i>
+        </span>
+    </div>
+
+            <div class="mt-3 flex items-center justify-between gap-2 text-xs">
+                            <span class="truncate text-slate-500">1 échéance demain</span>
+                                </div>
+    </div>
+        <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs transition hover:border-slate-300">
+    <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+            <p class="truncate text-xs font-semibold tracking-wide text-slate-500 uppercase">Absences</p>
+            <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900">1</p>
+        </div>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <i data-lucide="check-circle-2" class="inline-block shrink-0 h-5 w-5" aria-hidden="true"></i>
+        </span>
+    </div>
+
+            <div class="mt-3 flex items-center justify-between gap-2 text-xs">
+                            <span class="truncate text-slate-500">0 non justifiée • 98% présence</span>
+                                </div>
+    </div>
+    </div>
+
+    
+    <div class="mt-6 grid gap-6 lg:grid-cols-12">
+        <div class="rounded-xl border border-slate-200/90 bg-white shadow-xs lg:col-span-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+            <div>
+                                    <h3 class="text-base font-semibold text-slate-900">Emploi du temps du jour</h3>
+                                                    <p class="mt-0.5 text-xs text-slate-500">Mardi 04 Décembre</p>
+                            </div>
+                            <div class="flex items-center gap-2"><a href="../../portal/student/schedule.html" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Voir toute la semaine</a></div>
+                    </div>
+    
+    <div class="p-5">
+        <div class="space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5">
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900">Mathématiques</p>
+                            <p class="text-xs text-slate-500">Prof. M.-C. Jean • Salle 12</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs font-semibold text-slate-700">08:00 – 09:30</span>
+                            <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium bg-blue-50 text-blue-700 border-blue-200">
+    En cours
+</span>
+                        </div>
+                    </div>
+                                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5">
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900">Français &amp; Littérature</p>
+                            <p class="text-xs text-slate-500">Prof. S. Pierre • Salle 08</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs font-semibold text-slate-700">09:45 – 11:15</span>
+                            <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium bg-slate-100 text-slate-700 border-slate-200">
+    À venir
+</span>
+                        </div>
+                    </div>
+                                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5">
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900">Sciences de la Vie et de la Terre</p>
+                            <p class="text-xs text-slate-500">Prof. L. Joseph • Labo 2</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs font-semibold text-slate-700">13:00 – 14:30</span>
+                            <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium bg-slate-100 text-slate-700 border-slate-200">
+    À venir
+</span>
+                        </div>
+                    </div>
+                                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5">
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900">Anglais</p>
+                            <p class="text-xs text-slate-500">Prof. R. Charles • Salle 05</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs font-semibold text-slate-700">14:45 – 16:00</span>
+                            <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium bg-slate-100 text-slate-700 border-slate-200">
+    À venir
+</span>
+                        </div>
+                    </div>
+                            </div>
+    </div>
+</div>
+
+        <div class="rounded-xl border border-slate-200/90 bg-white shadow-xs lg:col-span-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+            <div>
+                                    <h3 class="text-base font-semibold text-slate-900">Dernières notes</h3>
+                                                    <p class="mt-0.5 text-xs text-slate-500">Évaluations récentes</p>
+                            </div>
+                            <div class="flex items-center gap-2"><a href="../../portal/student/grades.html" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Tout voir</a></div>
+                    </div>
+    
+    <div class="p-5">
+        <div class="space-y-3">
+                                    <div class="flex items-center justify-between rounded-xl border border-slate-200/80 p-3.5">
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900">Devoir de Français</p>
+                            <p class="text-xs text-slate-500">Publié le 30 Nov</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium bg-emerald-50 text-emerald-700 border-emerald-200">
+    17 / 20
+</span>
+                    </div>
+                                    <div class="flex items-center justify-between rounded-xl border border-slate-200/80 p-3.5">
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900">Contrôle d’Histoire</p>
+                            <p class="text-xs text-slate-500">Publié le 27 Nov</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium bg-blue-50 text-blue-700 border-blue-200">
+    15.5 / 20
+</span>
+                    </div>
+                                    <div class="flex items-center justify-between rounded-xl border border-slate-200/80 p-3.5">
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900">Interrogation Maths</p>
+                            <p class="text-xs text-slate-500">Publié le 24 Nov</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium bg-emerald-50 text-emerald-700 border-emerald-200">
+    16 / 20
+</span>
+                    </div>
+                                    <div class="flex items-center justify-between rounded-xl border border-slate-200/80 p-3.5">
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900">TP Physique-Chimie</p>
+                            <p class="text-xs text-slate-500">Publié le 20 Nov</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium bg-amber-50 text-amber-700 border-amber-200">
+    13.5 / 20
+</span>
+                    </div>
+                            </div>
+    </div>
+</div>
+    </div>
+
+    
+    <div class="mt-6 grid gap-6 lg:grid-cols-12">
+        <div class="rounded-xl border border-slate-200/90 bg-white shadow-xs lg:col-span-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+            <div>
+                                    <h3 class="text-base font-semibold text-slate-900">Progression trimestrielle</h3>
+                                                    <p class="mt-0.5 text-xs text-slate-500">Évolution de votre moyenne générale</p>
+                            </div>
+                            <div class="flex items-center gap-2"><a href="../../portal/student/progress.html" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Analyse détaillée</a></div>
+                    </div>
+    
+    <div class="p-5">
+        <div class="grid h-48 grid-cols-5 items-end gap-4 pt-4">
+                                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-600">14.2</span>
+                        <div class="w-full max-w-[3rem] rounded-t-lg bg-blue-600 h-24"></div>
+                        <span class="text-xs font-medium text-slate-500">Sept</span>
+                    </div>
+                                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-600">14.9</span>
+                        <div class="w-full max-w-[3rem] rounded-t-lg bg-blue-600 h-28"></div>
+                        <span class="text-xs font-medium text-slate-500">Oct</span>
+                    </div>
+                                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-600">15.2</span>
+                        <div class="w-full max-w-[3rem] rounded-t-lg bg-blue-600 h-32"></div>
+                        <span class="text-xs font-medium text-slate-500">Nov</span>
+                    </div>
+                                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-600">15.8</span>
+                        <div class="w-full max-w-[3rem] rounded-t-lg bg-blue-600 h-36"></div>
+                        <span class="text-xs font-medium text-slate-500">Déc</span>
+                    </div>
+                                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-600">16.5</span>
+                        <div class="w-full max-w-[3rem] rounded-t-lg border-2 border-dashed border-blue-400 bg-blue-50 h-40"></div>
+                        <span class="text-xs font-medium text-slate-500">Objectif</span>
+                    </div>
+                            </div>
+    </div>
+</div>
+
+        <div class="rounded-xl border border-slate-200/90 bg-white shadow-xs lg:col-span-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+            <div>
+                                    <h3 class="text-base font-semibold text-slate-900">Annonces récentes</h3>
+                                                    <p class="mt-0.5 text-xs text-slate-500">Vie de l’établissement</p>
+                            </div>
+                            <div class="flex items-center gap-2"><a href="../../portal/student/announcements.html" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Toutes</a></div>
+                    </div>
+    
+    <div class="p-5">
+        <div class="space-y-3">
+                <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-blue-700">Direction IMD</span>
+                        <span class="text-[11px] text-slate-400">Aujourd'hui</span>
+                    </div>
+                    <p class="mt-1 text-sm font-semibold text-slate-900">Calendrier des examens du 1er trimestre</p>
+                    <p class="mt-1 text-xs text-slate-600">Les épreuves débuteront le lundi 14 décembre selon le planning affiché.</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-emerald-700">Bibliothèque</span>
+                        <span class="text-[11px] text-slate-400">Hier</span>
+                    </div>
+                    <p class="mt-1 text-sm font-semibold text-slate-900">Nouveaux ouvrages scientifiques disponibles</p>
+                    <p class="mt-1 text-xs text-slate-600">Consultez le catalogue en ligne pour réserver vos manuels.</p>
+                </div>
+            </div>
+    </div>
+</div>
+    </div>
+            </main>
+        </div>
+    </div>
+
+    
+    <nav
+        class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        aria-label="Navigation mobile rapide"
+    >
+        <div class="grid grid-cols-5">
+                                            <a
+                    href="../../portal/student/index.html"
+                    class="flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium transition text-blue-600"
+                >
+                    <span class="flex h-7 w-11 items-center justify-center rounded-full transition bg-blue-50 text-blue-600">
+                        <i data-lucide="layout-dashboard" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                    </span>
+                    <span class="truncate">Accueil</span>
+                </a>
+                                            <a
+                    href="../../portal/student/courses.html"
+                    class="flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium transition text-slate-500 hover:text-slate-800"
+                >
+                    <span class="flex h-7 w-11 items-center justify-center rounded-full transition ">
+                        <i data-lucide="book-open" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                    </span>
+                    <span class="truncate">Cours</span>
+                </a>
+                                            <a
+                    href="../../portal/student/schedule.html"
+                    class="flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium transition text-slate-500 hover:text-slate-800"
+                >
+                    <span class="flex h-7 w-11 items-center justify-center rounded-full transition ">
+                        <i data-lucide="calendar-clock" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                    </span>
+                    <span class="truncate">Horaire</span>
+                </a>
+                                            <a
+                    href="../../portal/student/grades.html"
+                    class="flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium transition text-slate-500 hover:text-slate-800"
+                >
+                    <span class="flex h-7 w-11 items-center justify-center rounded-full transition ">
+                        <i data-lucide="award" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                    </span>
+                    <span class="truncate">Notes</span>
+                </a>
+                                            <a
+                    href="../../portal/student/messages.html"
+                    class="flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium transition text-slate-500 hover:text-slate-800"
+                >
+                    <span class="flex h-7 w-11 items-center justify-center rounded-full transition ">
+                        <i data-lucide="message-square" class="inline-block shrink-0 h-4 w-4" aria-hidden="true"></i>
+                    </span>
+                    <span class="truncate">Messages</span>
+                </a>
+                    </div>
+    </nav>
+
+    
+    <div id="portal-toast-container" class="fixed right-4 bottom-20 z-50 flex flex-col gap-2 lg:bottom-6"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        });
+
+        function togglePortalDrawer(open) {
+            const sidebar = document.getElementById('portal-sidebar');
+            const backdrop = document.getElementById('portal-backdrop');
+            if (!sidebar || !backdrop) return;
+
+            if (open) {
+                backdrop.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    backdrop.classList.remove('opacity-0');
+                    sidebar.classList.remove('-translate-x-full');
+                });
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => {
+                    if (sidebar.classList.contains('-translate-x-full')) {
+                        backdrop.classList.add('hidden');
+                    }
+                }, 300);
+            }
+        }
+
+        function toggleDesktopSidebar() {
+            const sidebar = document.getElementById('portal-sidebar');
+            if (!sidebar) return;
+            const collapsed = sidebar.getAttribute('data-collapsed') === 'true';
+            sidebar.setAttribute('data-collapsed', collapsed ? 'false' : 'true');
+            sidebar.classList.toggle('lg:w-64', collapsed);
+            sidebar.classList.toggle('lg:w-20', !collapsed);
+            sidebar.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('lg:hidden', !collapsed));
+            sidebar.querySelectorAll('.sidebar-submenu').forEach((el) => {
+                if (!collapsed) el.classList.add('lg:hidden');
+                else el.classList.remove('lg:hidden');
+            });
+        }
+
+        function toggleSubmenu(button) {
+            const list = button.nextElementSibling;
+            const chevron = button.querySelector('[data-lucide="chevron-down"]');
+            const expanded = button.getAttribute('aria-expanded') === 'true';
+            button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            list?.classList.toggle('hidden', expanded);
+            chevron?.classList.toggle('rotate-180', !expanded);
+        }
+
+        function toggleDropdown(button) {
+            const wrapper = button.closest('[data-dropdown]');
+            const panel = wrapper?.querySelector('.dropdown-panel');
+            document.querySelectorAll('.dropdown-panel').forEach((p) => {
+                if (p !== panel) p.classList.add('hidden');
+            });
+            panel?.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('[data-dropdown]')) {
+                document.querySelectorAll('.dropdown-panel').forEach((p) => p.classList.add('hidden'));
+            }
+        });
+
+        function showPortalToast(message, type = 'success') {
+            const container = document.getElementById('portal-toast-container');
+            if (!container) return;
+            const colors = {
+                success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+                warning: 'border-amber-200 bg-amber-50 text-amber-800',
+                danger: 'border-rose-200 bg-rose-50 text-rose-800',
+                info: 'border-blue-200 bg-blue-50 text-blue-800',
+            };
+            const toast = document.createElement('div');
+            toast.className = `rounded-xl border px-4 py-3 text-sm font-medium shadow-lg transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

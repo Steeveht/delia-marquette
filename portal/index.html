@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portail Scolaire DeliaEdu — Institution Mère Délia</title>
+    <meta name="description" content="Fondée en 2002, l'Institution Mère Délia est une école congréganiste catholique dirigée par les Sœurs Missionnaires de l'Immaculée Conception.">
+    
+    <link rel="stylesheet" href="../assets/css/fonts.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="bg-white text-marine-800 font-sans antialiased selection:bg-flamme-100 selection:text-flamme-800 flex min-h-screen flex-col">
+    <header class="sticky top-0 z-40 border-b border-marine-200/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <a href="../index.html" class="flex items-center gap-3">
+            <img
+                src="../assets/img/img-3.jpeg"
+                alt="Logo Institution Mère Délia"
+                class="h-11 w-11 rounded-full object-contain ring-2 ring-flamme-100"
+            >
+            <div class="leading-tight">
+                <span class="block font-serif text-lg font-bold text-marine-900 sm:text-xl">
+                    Institution Mère Délia
+                </span>
+                <span class="block text-xs font-medium tracking-wide text-flamme-600 uppercase">
+                    IMD • Fondée en 2002
+                </span>
+            </div>
+        </a>
+
+        <nav class="hidden items-center gap-7 text-base font-medium text-marine-700 md:flex">
+            <a href="#accueil" class="transition hover:text-flamme-600">Accueil</a>
+            <a href="#devise" class="transition hover:text-flamme-600">Notre Devise</a>
+            <a href="#piliers" class="transition hover:text-flamme-600">Formation</a>
+            <a href="#heritage" class="transition hover:text-flamme-600">Héritage</a>
+            <a href="#admissions" class="transition hover:text-flamme-600">Admissions</a>
+        </nav>
+
+        <div class="hidden items-center gap-3 md:flex">
+            <a
+                href="../portal/index.html"
+                class="rounded-lg bg-flamme-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-flamme-600"
+            >
+                Espace Scolaire
+            </a>
+        </div>
+
+        <button
+            type="button"
+            onclick="toggleMobileDrawer(true)"
+            class="inline-flex items-center justify-center rounded-lg border border-marine-200 p-2 text-marine-700 transition hover:bg-marine-50 md:hidden"
+            aria-label="Ouvrir le menu"
+            aria-controls="mobile-drawer"
+            aria-expanded="false"
+            id="mobile-menu-trigger"
+        >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </div>
+</header>
+
+
+<div
+    id="mobile-drawer-backdrop"
+    onclick="toggleMobileDrawer(false)"
+    class="fixed inset-0 z-50 hidden bg-marine-900/50 backdrop-blur-xs transition-opacity duration-300 opacity-0 md:hidden"
+    aria-hidden="true"
+></div>
+
+
+<aside
+    id="mobile-drawer"
+    class="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] -translate-x-full flex-col border-r border-marine-200 bg-white shadow-2xl transition-transform duration-300 ease-in-out md:hidden"
+    aria-label="Menu mobile"
+>
+    <div class="flex items-center justify-between border-b border-marine-200/80 px-4 py-3.5">
+        <a href="../index.html" onclick="toggleMobileDrawer(false)" class="flex items-center gap-2.5">
+            <img
+                src="../assets/img/img-3.jpeg"
+                alt="Logo Institution Mère Délia"
+                class="h-9 w-9 rounded-full object-contain ring-2 ring-flamme-100"
+            >
+            <span class="font-serif text-base font-bold text-marine-900">Institution Mère Délia</span>
+        </a>
+
+        <button
+            type="button"
+            onclick="toggleMobileDrawer(false)"
+            class="rounded-lg p-1.5 text-marine-600 transition hover:bg-marine-100 hover:text-marine-900"
+            aria-label="Fermer le menu"
+        >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+
+    <nav class="flex flex-1 flex-col gap-1.5 overflow-y-auto px-4 py-5 text-base font-medium text-marine-700">
+        <a href="#accueil" onclick="toggleMobileDrawer(false)" class="rounded-lg px-3 py-2.5 transition hover:bg-flamme-50 hover:text-flamme-600">Accueil</a>
+        <a href="#devise" onclick="toggleMobileDrawer(false)" class="rounded-lg px-3 py-2.5 transition hover:bg-flamme-50 hover:text-flamme-600">Notre Devise</a>
+        <a href="#piliers" onclick="toggleMobileDrawer(false)" class="rounded-lg px-3 py-2.5 transition hover:bg-flamme-50 hover:text-flamme-600">Formation</a>
+        <a href="#heritage" onclick="toggleMobileDrawer(false)" class="rounded-lg px-3 py-2.5 transition hover:bg-flamme-50 hover:text-flamme-600">Héritage</a>
+        <a href="#admissions" onclick="toggleMobileDrawer(false)" class="rounded-lg px-3 py-2.5 transition hover:bg-flamme-50 hover:text-flamme-600">Admissions</a>
+    </nav>
+
+    <div class="border-t border-marine-200/80 p-4">
+        <a
+            href="../portal/index.html"
+            onclick="toggleMobileDrawer(false)"
+            class="block w-full rounded-xl bg-flamme-500 px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-flamme-600"
+        >
+            Espace Scolaire
+        </a>
+        <p class="mt-3 text-center text-[11px] text-marine-600">
+            IMD • Excellence, Foi et Amour
+        </p>
+    </div>
+</aside>
+
+<script>
+    function toggleMobileDrawer(open) {
+        const drawer = document.getElementById('mobile-drawer');
+        const backdrop = document.getElementById('mobile-drawer-backdrop');
+        const trigger = document.getElementById('mobile-menu-trigger');
+
+        if (!drawer || !backdrop) return;
+
+        if (open) {
+            backdrop.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                drawer.classList.remove('-translate-x-full');
+            });
+            document.body.classList.add('overflow-hidden');
+            if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        } else {
+            drawer.classList.add('-translate-x-full');
+            backdrop.classList.add('opacity-0');
+            document.body.classList.remove('overflow-hidden');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            setTimeout(() => {
+                if (drawer.classList.contains('-translate-x-full')) {
+                    backdrop.classList.add('hidden');
+                }
+            }, 300);
+        }
+    }
+</script>
+
+    <main class="flex-1">
+            
+    <section class="relative overflow-hidden bg-gradient-to-b from-flamme-50/80 via-white to-white py-14 sm:py-20">
+        <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            
+            <div class="lg:col-span-6">
+                <span class="inline-flex items-center gap-2 rounded-full border border-peche-300 bg-peche-50 px-4 py-1.5 text-xs font-semibold tracking-wide text-flamme-700 uppercase sm:text-sm">
+                    <span class="h-2 w-2 rounded-full bg-flamme-500"></span>
+                    DeliaEdu • Espace Numérique de l’IMD
+                </span>
+
+                <h1 class="mt-6 font-serif text-3xl leading-tight font-bold text-marine-900 sm:text-5xl">
+                    Votre portail scolaire, simple, sûr et connecté
+                </h1>
+
+                <p class="mt-4 text-base leading-relaxed text-marine-600 sm:text-lg">
+                    Sélectionnez votre profil à l’aide du sélecteur ci-contre pour accéder à votre espace dédié ou découvrir les fonctionnalités du portail de l’Institution Mère Délia.
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center gap-4">
+                    <a
+                        href="../index.html#admissions"
+                        class="rounded-xl border border-marine-200 bg-white px-6 py-3.5 text-base font-semibold text-marine-800 transition hover:border-flamme-300 hover:text-flamme-600"
+                    >
+                        Demander un accès
+                    </a>
+                    <a
+                        href="#espaces"
+                        class="text-base font-semibold text-flamme-600 transition hover:text-flamme-700"
+                    >
+                        Comparer les espaces &darr;
+                    </a>
+                </div>
+            </div>
+
+            
+            <div class="lg:col-span-6">
+                <div class="rounded-3xl border border-marine-200/80 bg-white p-6 shadow-xl sm:p-8">
+                    <div class="flex flex-col items-center text-center">
+                        <p class="text-xs font-semibold tracking-widest text-marine-600 uppercase">Sélecteur d’espace</p>
+
+                        
+                        <div class="relative mt-4 grid w-full max-w-md grid-cols-3 items-center rounded-full border border-marine-200 bg-marine-50 p-1.5 shadow-inner" role="tablist" aria-label="Choix du profil">
+                            
+                            <div
+                                id="portal-switch-knob"
+                                class="pointer-events-none absolute top-1.5 left-1.5 h-11 w-[calc((100%-0.75rem)/3)] rounded-full bg-flamme-500 shadow-md transition-all duration-300 ease-out"
+                            ></div>
+
+                            <button
+                                type="button"
+                                data-switch-role="student"
+                                onclick="selectPortalRole('student')"
+                                class="relative z-10 flex h-11 items-center justify-center gap-1.5 rounded-full text-xs font-semibold text-white transition-colors duration-300 sm:gap-2 sm:text-sm"
+                                role="tab"
+                                aria-selected="true"
+                            >
+                                <span class="h-2.5 w-2.5 rounded-full bg-white/90"></span>
+                                Étudiant
+                            </button>
+
+                            <button
+                                type="button"
+                                data-switch-role="teacher"
+                                onclick="selectPortalRole('teacher')"
+                                class="relative z-10 flex h-11 items-center justify-center gap-1.5 rounded-full text-xs font-semibold text-marine-700 transition-colors duration-300 sm:gap-2 sm:text-sm"
+                                role="tab"
+                                aria-selected="false"
+                            >
+                                <span class="h-2.5 w-2.5 rounded-full bg-marial-600"></span>
+                                Professeur
+                            </button>
+
+                            <button
+                                type="button"
+                                data-switch-role="staff"
+                                onclick="selectPortalRole('staff')"
+                                class="relative z-10 flex h-11 items-center justify-center gap-1.5 rounded-full text-xs font-semibold text-marine-700 transition-colors duration-300 sm:gap-2 sm:text-sm"
+                                role="tab"
+                                aria-selected="false"
+                            >
+                                <span class="h-2.5 w-2.5 rounded-full bg-marine-800"></span>
+                                Staff
+                            </button>
+                        </div>
+                    </div>
+
+                    
+                    <div class="mt-6 rounded-2xl border border-marine-200/80 bg-marine-50/50 p-5 transition-all duration-300 sm:p-6">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <span id="switch-badge" class="inline-flex rounded-full bg-peche-100 px-3 py-1 text-xs font-semibold text-flamme-700 uppercase">
+                                    Élèves & Étudiantes
+                                </span>
+                                <h2 id="switch-title" class="mt-2 font-serif text-2xl font-bold text-marine-900">
+                                    Espace Étudiant(e)
+                                </h2>
+                            </div>
+                            <div id="switch-circle-icon" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-flamme-500 text-white shadow-sm transition-all duration-300">
+                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <p id="switch-desc" class="mt-3 text-sm leading-relaxed text-marine-600 sm:text-base">
+                            Consultez votre emploi du temps, téléchargez vos cours, rendez vos devoirs et suivez vos notes et bulletins.
+                        </p>
+
+                        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+                            <a
+                                id="switch-login-btn"
+                                href="../login.html?space=student"
+                                class="flex-1 rounded-xl bg-flamme-500 px-5 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-flamme-600"
+                            >
+                                Login Étudiant(e)
+                            </a>
+                            <a
+                                id="switch-preview-btn"
+                                href="../portal/student/index.html"
+                                class="flex-1 rounded-xl border border-marine-200 bg-white px-5 py-3 text-center text-sm font-semibold text-marine-800 transition hover:border-flamme-300 hover:text-flamme-600"
+                            >
+                                Aperçu Dashboard
+                            </a>
+                        </div>
+                    </div>
+
+                    
+                    <div class="mt-5 grid grid-cols-2 gap-2 border-t border-marine-200/80 pt-4 text-center text-xs font-semibold sm:grid-cols-4">
+                        <a href="../login.html?space=student" class="rounded-lg bg-flamme-50 px-2 py-2 text-flamme-700 transition hover:bg-flamme-100">
+                            Login Étudiant
+                        </a>
+                        <a href="../login.html?space=teacher" class="rounded-lg bg-marial-600/10 px-2 py-2 text-marial-700 transition hover:bg-marial-600/20">
+                            Login Prof
+                        </a>
+                        <a href="../login.html?space=staff" class="rounded-lg bg-marine-100 px-2 py-2 text-marine-800 transition hover:bg-marine-200">
+                            Login Staff
+                        </a>
+                        <a href="../portal/admin/index.html" class="rounded-lg bg-blue-50 px-2 py-2 text-blue-700 transition hover:bg-blue-100">
+                            Admin SaaS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="espaces" class="border-t border-marine-200/80 bg-marine-50/50 py-14 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mx-auto max-w-2xl text-center">
+                <p class="text-sm font-semibold tracking-widest text-marial-600 uppercase">Choisir votre espace</p>
+                <h2 class="mt-2 font-serif text-3xl font-bold text-marine-900 sm:text-4xl">
+                    Un espace adapté à chaque membre de l’école
+                </h2>
+            </div>
+
+            <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                
+                <article class="flex flex-col justify-between rounded-2xl border border-marine-200 bg-white p-7 shadow-sm transition hover:border-flamme-300 hover:shadow-lg">
+                    <div>
+                        <div class="inline-flex rounded-xl bg-peche-100 px-3 py-1 text-xs font-semibold text-flamme-700 uppercase">
+                            Élèves & Étudiantes
+                        </div>
+                        <h3 class="mt-4 font-serif text-2xl font-bold text-marine-900">Espace Étudiant(e)</h3>
+                        <p class="mt-2 text-base leading-relaxed text-marine-600">
+                            Suivez votre scolarité au quotidien : emploi du temps, supports de cours, devoirs à rendre, notes et bulletins.
+                        </p>
+                        <ul class="mt-5 space-y-2 border-t border-marine-200/80 pt-4 text-sm text-marine-700">
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-flamme-500"></span>Cours et devoirs en ligne</li>
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-flamme-500"></span>Notes & bulletins PDF</li>
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-flamme-500"></span>Emploi du temps & avis</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-7 flex flex-col gap-2.5">
+                        <a href="../login.html?space=student" class="rounded-xl bg-flamme-500 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-flamme-600">
+                            Connexion Étudiant(e)
+                        </a>
+                        <a href="../portal/student/index.html" class="rounded-xl border border-marine-200 px-4 py-2.5 text-center text-sm font-semibold text-marine-700 transition hover:border-flamme-300 hover:text-flamme-600">
+                            Aperçu du tableau de bord
+                        </a>
+                    </div>
+                </article>
+
+                
+                <article class="flex flex-col justify-between rounded-2xl border border-marine-200 bg-white p-7 shadow-sm transition hover:border-marial-500 hover:shadow-lg">
+                    <div>
+                        <div class="inline-flex rounded-xl bg-marial-600/10 px-3 py-1 text-xs font-semibold text-marial-700 uppercase">
+                            Corps Enseignant
+                        </div>
+                        <h3 class="mt-4 font-serif text-2xl font-bold text-marine-900">Espace Professeur</h3>
+                        <p class="mt-2 text-base leading-relaxed text-marine-600">
+                            Gérez vos classes facilement : appel des présences, saisie des notes, publication des cours et devoirs.
+                        </p>
+                        <ul class="mt-5 space-y-2 border-t border-marine-200/80 pt-4 text-sm text-marine-700">
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-marial-600"></span>Saisie des notes & appréciations</li>
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-marial-600"></span>Appel rapide par séance</li>
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-marial-600"></span>Partage de ressources & devoirs</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-7 flex flex-col gap-2.5">
+                        <a href="../login.html?space=teacher" class="rounded-xl bg-marial-600 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-marial-700">
+                            Connexion Professeur
+                        </a>
+                        <a href="../portal/teacher/index.html" class="rounded-xl border border-marine-200 px-4 py-2.5 text-center text-sm font-semibold text-marine-700 transition hover:border-marial-500 hover:text-marial-700">
+                            Aperçu du tableau de bord
+                        </a>
+                    </div>
+                </article>
+
+                
+                <article class="flex flex-col justify-between rounded-2xl border border-marine-200 bg-white p-7 shadow-sm transition hover:border-marine-700 hover:shadow-lg">
+                    <div>
+                        <div class="inline-flex rounded-xl bg-marine-100 px-3 py-1 text-xs font-semibold text-marine-800 uppercase">
+                            Direction & Secrétariat
+                        </div>
+                        <h3 class="mt-4 font-serif text-2xl font-bold text-marine-900">Espace Personnel</h3>
+                        <p class="mt-2 text-base leading-relaxed text-marine-600">
+                            Pilotez l’établissement : admissions, gestion des classes et utilisateurs, délibérations et communiqués.
+                        </p>
+                        <ul class="mt-5 space-y-2 border-t border-marine-200/80 pt-4 text-sm text-marine-700">
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-marine-800"></span>Admissions & dossiers élèves</li>
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-marine-800"></span>Classes, matières & horaires</li>
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-marine-800"></span>Bulletins & vie scolaire</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-7 flex flex-col gap-2.5">
+                        <a href="../login.html?space=staff" class="rounded-xl bg-marine-800 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-marine-900">
+                            Connexion Personnel
+                        </a>
+                        <a href="../portal/staff/index.html" class="rounded-xl border border-marine-200 px-4 py-2.5 text-center text-sm font-semibold text-marine-700 transition hover:border-marine-700 hover:text-marine-900">
+                            Aperçu du tableau de bord
+                        </a>
+                    </div>
+                </article>
+
+                
+                <article class="flex flex-col justify-between rounded-2xl border border-marine-200 bg-white p-7 shadow-sm transition hover:border-blue-600 hover:shadow-lg">
+                    <div>
+                        <div class="inline-flex rounded-xl bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 uppercase">
+                            Administration
+                        </div>
+                        <h3 class="mt-4 font-serif text-2xl font-bold text-marine-900">Administration</h3>
+                        <p class="mt-2 text-base leading-relaxed text-marine-600">
+                            Supervisez l’ensemble de l’établissement : académique, finances, ressources humaines et paramètres.
+                        </p>
+                        <ul class="mt-5 space-y-2 border-t border-marine-200/80 pt-4 text-sm text-marine-700">
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>Statistiques & pilotage global</li>
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>Finances, RH & infrastructure</li>
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>Configuration & sécurité</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-7 flex flex-col gap-2.5">
+                        <a href="../login.html?space=admin" class="rounded-xl bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-700">
+                            Connexion Admin
+                        </a>
+                        <a href="../portal/admin/index.html" class="rounded-xl border border-marine-200 px-4 py-2.5 text-center text-sm font-semibold text-marine-700 transition hover:border-blue-600 hover:text-blue-700">
+                            Aperçu du tableau de bord
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="bg-white py-12 sm:py-16">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <div class="rounded-2xl border border-peche-200 bg-flamme-50/70 p-6 sm:p-8">
+                <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+                    <div>
+                        <h2 class="font-serif text-xl font-bold text-marine-900 sm:text-2xl">
+                            Besoin d’aide pour votre première connexion ?
+                        </h2>
+                        <p class="mt-2 text-sm leading-relaxed text-marine-600 sm:text-base">
+                            Les identifiants (matricule ou adresse email institutionnelle) sont remis par le secrétariat lors de l’inscription ou de l’affectation.
+                        </p>
+                    </div>
+                    <a
+                        href="../index.html#admissions"
+                        class="shrink-0 rounded-xl bg-marine-800 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-marine-900"
+                    >
+                        Contacter l’administration
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const portalRoles = {
+            student: {
+                index: 0,
+                knobBg: 'bg-flamme-500',
+                badge: 'Élèves & Étudiantes',
+                badgeClass: 'inline-flex rounded-full bg-peche-100 px-3 py-1 text-xs font-semibold text-flamme-700 uppercase',
+                title: 'Espace Étudiant(e)',
+                desc: 'Consultez votre emploi du temps, téléchargez vos cours, rendez vos devoirs et suivez vos notes et bulletins.',
+                loginLabel: 'Login Étudiant(e)',
+                loginUrl: "..\/login.html?space=student",
+                loginClass: 'flex-1 rounded-xl bg-flamme-500 px-5 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-flamme-600',
+                previewUrl: "..\/portal\/student\/index.html",
+                iconBg: 'flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-flamme-500 text-white shadow-sm transition-all duration-300 rotate-0',
+            },
+            teacher: {
+                index: 1,
+                knobBg: 'bg-marial-600',
+                badge: 'Corps Enseignant',
+                badgeClass: 'inline-flex rounded-full bg-marial-600/10 px-3 py-1 text-xs font-semibold text-marial-700 uppercase',
+                title: 'Espace Professeur',
+                desc: 'Faites l’appel en classe, saisissez les notes et appréciations, et partagez vos devoirs et supports pédagogiques.',
+                loginLabel: 'Login Professeur',
+                loginUrl: "..\/login.html?space=teacher",
+                loginClass: 'flex-1 rounded-xl bg-marial-600 px-5 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-marial-700',
+                previewUrl: "..\/portal\/teacher\/index.html",
+                iconBg: 'flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-marial-600 text-white shadow-sm transition-all duration-300 rotate-12',
+            },
+            staff: {
+                index: 2,
+                knobBg: 'bg-marine-800',
+                badge: 'Direction & Secrétariat',
+                badgeClass: 'inline-flex rounded-full bg-marine-100 px-3 py-1 text-xs font-semibold text-marine-800 uppercase',
+                title: 'Espace Staff / Personnel',
+                desc: 'Pilotez les admissions, gérez les classes et utilisateurs, validez les bulletins et diffusez les communiqués.',
+                loginLabel: 'Login Staff',
+                loginUrl: "..\/login.html?space=staff",
+                loginClass: 'flex-1 rounded-xl bg-marine-800 px-5 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-marine-900',
+                previewUrl: "..\/portal\/staff\/index.html",
+                iconBg: 'flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-marine-800 text-white shadow-sm transition-all duration-300 -rotate-12',
+            },
+        };
+
+        function selectPortalRole(roleKey) {
+            const config = portalRoles[roleKey];
+            const knob = document.getElementById('portal-switch-knob');
+            const buttons = document.querySelectorAll('[data-switch-role]');
+            if (!config || !knob) return;
+
+            knob.style.transform = `translateX(${config.index * 100}%)`;
+            knob.className = `pointer-events-none absolute top-1.5 left-1.5 h-11 w-[calc((100%-0.75rem)/3)] rounded-full shadow-md transition-all duration-300 ease-out ${config.knobBg}`;
+
+            buttons.forEach((btn) => {
+                const isSelected = btn.getAttribute('data-switch-role') === roleKey;
+                btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                btn.classList.toggle('text-white', isSelected);
+                btn.classList.toggle('text-marine-700', !isSelected);
+            });
+
+            document.getElementById('switch-badge').textContent = config.badge;
+            document.getElementById('switch-badge').className = config.badgeClass;
+            document.getElementById('switch-title').textContent = config.title;
+            document.getElementById('switch-desc').textContent = config.desc;
+
+            const loginBtn = document.getElementById('switch-login-btn');
+            loginBtn.textContent = config.loginLabel;
+            loginBtn.href = config.loginUrl;
+            loginBtn.className = config.loginClass;
+
+            document.getElementById('switch-preview-btn').href = config.previewUrl;
+            document.getElementById('switch-circle-icon').className = config.iconBg;
+        }
+    </script>
+    </main>
+
+    <footer class="bg-marine-900 text-marine-200">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="grid gap-8 md:grid-cols-3">
+            <div>
+                <div class="flex items-center gap-3">
+                    <img
+                        src="../assets/img/img-3.jpeg"
+                        alt="Logo Institution Mère Délia"
+                        class="h-10 w-10 rounded-full bg-white object-contain p-0.5"
+                    >
+                    <div>
+                        <p class="font-serif text-xl font-bold text-white">Institution Mère Délia</p>
+                        <p class="text-sm text-peche-300">École congréganiste catholique • Fondée en 2002</p>
+                    </div>
+                </div>
+                <p class="mt-4 text-base leading-relaxed text-marine-200/80">
+                    Dirigée par les Sœurs Missionnaires de l’Immaculée Conception. Former des citoyennes responsables, compétentes et porteuses d’avenir.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Navigation</h3>
+                <ul class="mt-4 space-y-2 text-base">
+                    <li><a href="#accueil" class="transition hover:text-peche-300">Accueil</a></li>
+                    <li><a href="#devise" class="transition hover:text-peche-300">Notre Devise</a></li>
+                    <li><a href="#piliers" class="transition hover:text-peche-300">Formation intégrale</a></li>
+                    <li><a href="#heritage" class="transition hover:text-peche-300">Héritage de Mère Délia</a></li>
+                    <li><a href="#admissions" class="transition hover:text-peche-300">Admissions & Portail</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Notre Devise</h3>
+                <blockquote class="mt-4 rounded-xl border border-marine-700 bg-marine-800/70 p-4 font-serif text-sm italic text-peche-200">
+                    « Approchons de la flamme<br>
+                    Devenons flamme<br>
+                    Partageons la flamme »
+                </blockquote>
+            </div>
+        </div>
+
+        <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-marine-800 pt-6 text-xs text-marine-200/70 sm:flex-row">
+            <p>&copy; 2026 Institution Mère Délia (IMD). Tous droits réservés.</p>
+            <p>Plateforme DeliaEdu • Excellence, Discipline, Foi et Amour</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
